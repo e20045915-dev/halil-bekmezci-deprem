@@ -6,476 +6,244 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halil Bekmezci Okulu | Deprem Simülasyonu</title>
-
 <style>
-:root {
-  --ink:#18263b;
-  --muted:#63738a;
-  --blue:#2563eb;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:#edf2f8;
-  color:var(--ink);
-  font-family:Arial,sans-serif;
-}
-header {
-  background:#101d32;
-  color:white;
-  padding:20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.logo {
-  font-weight:900;
-  font-size:19px;
-}
-.header-right {
-  font-size:12px;
-  color:#c8d5e8;
-}
-main {
-  max-width:1180px;
-  margin:28px auto;
-  padding:0 20px;
-}
-h1 {
-  font-size:clamp(28px,4vw,44px);
-  margin:0 0 10px;
-}
-.intro {
-  margin-bottom:20px;
-}
-.intro p {
-  color:var(--muted);
-  line-height:1.5;
-}
-.group {
-  display:inline-block;
-  background:#e0ebff;
-  color:#214b9b;
-  padding:9px 13px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-}
-.card {
-  background:white;
-  border:1px solid #dce4ef;
-  border-radius:18px;
-  overflow:hidden;
-}
-.topline {
-  padding:16px 20px;
-  display:flex;
-  justify-content:space-between;
-  border-bottom:1px solid #e9eef5;
-}
-.steps {
-  display:flex;
-  gap:7px;
-}
-.step {
-  width:32px;
-  height:6px;
-  border-radius:9px;
-  background:#dce4ef;
-}
-.step.on {
-  background:#2563eb;
-}
-.counter {
-  font-size:13px;
-  font-weight:bold;
-}
-.stage {
-  background:#dcecf8;
-  overflow:hidden;
-}
-.scene {
-  display:block;
-  width:100%;
-  height:auto;
-}
-.stage.quake svg {
-  animation:shake .17s infinite;
-}
-@keyframes shake {
-  0%,100% {transform:translate(0,0)}
-  25% {transform:translate(-4px,2px)}
-  50% {transform:translate(3px,-2px)}
-  75% {transform:translate(-2px,-1px)}
-}
-.person {
-  transition:transform 1.5s;
-}
-.walking {
-  animation:walk .35s infinite alternate;
-}
-@keyframes walk {
-  from {translate:0 0}
-  to {translate:0 -3px}
-}
-.status {
-  padding:20px;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:20px;
-  align-items:center;
-}
-.kicker {
-  font-size:11px;
-  font-weight:bold;
-  color:#2563eb;
-  margin-bottom:7px;
-}
-h2 {
-  font-size:22px;
-  margin:0 0 8px;
-}
-.detail {
-  color:#596a80;
-  line-height:1.55;
-}
-.actions {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-}
-button {
-  border:0;
-  border-radius:10px;
-  padding:13px 17px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.primary {
-  background:#2563eb;
-  color:white;
-}
-.secondary {
-  background:#edf2f8;
-  color:#293b54;
-}
-.info {
-  margin-top:15px;
-  padding:16px;
-  background:#fff8e8;
-  border:1px solid #f1dfb5;
-  border-radius:13px;
-  line-height:1.6;
-  font-size:13px;
-}
-footer {
-  text-align:center;
-  padding:20px;
-  color:#718096;
-  font-size:12px;
-}
-@media(max-width:700px) {
-  .status {grid-template-columns:1fr}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f8;color:#17263d;font-family:Arial,sans-serif}
+header{background:#101d32;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:900;letter-spacing:.5px}
+.header-right{color:#c6d5e9;font-size:12px}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
+.intro{margin-bottom:22px}
+h1{font-size:clamp(27px,4vw,42px);margin:0 0 10px}
+.intro p{color:#60718a;line-height:1.6}
+.tag{display:inline-block;background:#dce9ff;color:#2454a3;padding:9px 14px;border-radius:20px;font-size:12px;font-weight:bold}
+.card{background:white;border:1px solid #dce4ef;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px #17263d0d}
+.topline{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #e8edf4}
+.progress{display:flex;gap:7px;flex:1}
+.bar{height:7px;border-radius:10px;background:#dce4ef;flex:1}
+.bar.active{background:#2871e8}
+.counter{font-size:13px;font-weight:bold;white-space:nowrap}
+.stage{background:#dcecf8;overflow:hidden}
+.scene{display:block;width:100%;height:auto}
+.quake svg{animation:shake .16s infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-1px)}}
+.person{transition:all 1s ease}
+.walking{animation:walk .35s infinite alternate}
+@keyframes walk{to{translate:0 -4px}}
+.status{padding:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.kicker{font-size:11px;font-weight:bold;color:#2871e8;margin-bottom:8px}
+h2{font-size:23px;margin:0 0 9px}
+.detail{color:#596b82;line-height:1.65;margin:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:13px 17px;font-weight:bold;cursor:pointer;font-size:14px}
+button:focus{outline:3px solid #9dc2ff}
+.primary{background:#2563eb;color:white}
+.secondary{background:#edf2f8;color:#293b54}
+button:hover{filter:brightness(.96)}
+.info{margin-top:18px;padding:17px;background:#fff8e8;border:1px solid #f1dfb5;border-radius:13px;line-height:1.65;font-size:13px}
+.quiz{display:none;margin-top:20px;padding:22px;background:white;border:1px solid #dce4ef;border-radius:18px}
+.quiz h2{margin-bottom:15px}
+.question{padding:15px 0;border-bottom:1px solid #e8edf4}
+.question p{font-weight:bold;margin:0 0 12px}
+.option{display:block;margin:9px 0;color:#42536a;cursor:pointer}
+.option input{margin-right:8px}
+.result{font-weight:bold;margin-top:15px}
+footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+@media(max-width:700px){.status{grid-template-columns:1fr}.counter{font-size:11px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">HALİL BEKMEZCİ OKULU</div>
-  <div class="header-right">5. GRUP PROJESİ · AFET FARKINDALIĞI</div>
+ <div class="logo">HALİL BEKMEZCİ OKULU</div>
+ <div class="header-right">5. GRUP PROJESİ · AFET FARKINDALIĞI</div>
 </header>
 
 <main>
+ <section class="intro">
+  <h1>Deprem ve Tahliye Simülasyonu</h1>
+  <p>Bir deprem öncesinde, sırasında ve sonrasında okulda yapılması gerekenleri etkileşimli olarak öğren.</p>
+  <span class="tag">EĞİTİM SİMÜLASYONU</span>
+ </section>
 
-<div class="intro">
-  <h1>Halil Bekmezci Okulu<br>Deprem ve Tahliye Simülasyonu</h1>
-  <p>Deprem öncesinde, sırasında ve sonrasında doğru davranışları adım adım öğren.</p>
-  <div class="group">EĞİTİM SİMÜLASYONU</div>
-</div>
-
-<section class="card">
-
-<div class="topline">
-  <div class="steps" id="steps">
-    <i class="step on"></i>
-    <i class="step"></i>
-    <i class="step"></i>
-    <i class="step"></i>
-    <i class="step"></i>
+ <section class="card">
+  <div class="topline">
+   <div class="progress" id="progress">
+    <i class="bar active"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i>
+   </div>
+   <div class="counter" id="counter">AŞAMA 1 / 5</div>
   </div>
-  <div class="counter" id="counter">AŞAMA 1 / 5</div>
-</div>
 
-<div class="stage" id="stage">
-<svg class="scene" viewBox="0 0 1100 490" xmlns="http://www.w3.org/2000/svg">
+  <div class="stage" id="stage">
+   <svg class="scene" viewBox="0 0 1100 490" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#9ed1f0"/><stop offset="1" stop-color="#e8f5ff"/>
+     </linearGradient>
+     <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#fff0d4"/><stop offset="1" stop-color="#e5c397"/>
+     </linearGradient>
+     <filter id="shadow">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".17"/>
+     </filter>
+    </defs>
 
-<defs>
-  <linearGradient id="sky" x2="0" y2="1">
-    <stop stop-color="#b9dcf2"/>
-    <stop offset="1" stop-color="#e7f3fb"/>
-  </linearGradient>
-  <linearGradient id="wall" x2="0" y2="1">
-    <stop stop-color="#f8e8c9"/>
-    <stop offset="1" stop-color="#e8c99b"/>
-  </linearGradient>
-  <filter id="shadow">
-    <feDropShadow dx="0" dy="5" stdDeviation="5"
-    flood-color="#243b55" flood-opacity=".15"/>
-  </filter>
-</defs>
+    <rect width="1100" height="490" fill="url(#sky)"/>
+    <circle cx="940" cy="75" r="35" fill="#fff0b5"/>
+    <path d="M0 390 Q250 350 500 390 T1100 380 V490 H0Z" fill="#8fc49b"/>
 
-<rect width="1100" height="490" fill="url(#sky)"/>
-<circle cx="930" cy="75" r="34" fill="#fff4c6"/>
+    <!-- Okul binası -->
+    <g filter="url(#shadow)">
+     <rect x="45" y="125" width="620" height="285" rx="8" fill="url(#wall)" stroke="#98734f" stroke-width="5"/>
+     <path d="M25 132 L355 25 L685 132Z" fill="#a84e48" stroke="#843b37" stroke-width="5"/>
+     <rect x="85" y="155" width="540" height="42" rx="5" fill="#fff8e8"/>
+     <text x="355" y="183" text-anchor="middle" font-size="21" font-weight="900" fill="#735236">HALİL BEKMEZCİ OKULU</text>
+     <rect x="85" y="215" width="540" height="165" fill="#f5dfbd" stroke="#d0ad7c" stroke-width="3"/>
+     <rect x="110" y="235" width="145" height="100" rx="4" fill="#315d58" stroke="white" stroke-width="7"/>
+     <text x="182" y="292" text-anchor="middle" font-size="18" fill="white" font-weight="bold">DERSLİK</text>
+     <g fill="#9c7049" stroke="#704c34" stroke-width="3">
+      <path d="M290 255h85v14h-85z M297 269v25h6v-25 M362 269v25h6v-25"/>
+      <path d="M415 255h85v14h-85z M422 269v25h6v-25 M487 269v25h6v-25"/>
+      <path d="M290 320h85v14h-85z M297 334v25h6v-25 M362 334v25h6v-25"/>
+      <path d="M415 320h85v14h-85z M422 334v25h6v-25 M487 334v25h6v-25"/>
+     </g>
+     <rect x="550" y="285" width="55" height="125" fill="#805b3e" stroke="white" stroke-width="5"/>
+     <circle cx="592" cy="350" r="4" fill="#f6d77d"/>
+    </g>
 
-<path d="M0 390 Q220 365 420 390 T800 385 T1100 380 V490 H0Z"
-fill="#9bc9a1"/>
+    <!-- Bahçe ve toplanma alanı -->
+    <ellipse cx="865" cy="365" rx="180" ry="85" fill="#b7e2c0" stroke="#218653" stroke-width="5" stroke-dasharray="12 8"/>
+    <text x="865" y="275" text-anchor="middle" font-size="19" font-weight="900" fill="#176b43">TOPLANMA ALANI</text>
+    <path d="M670 330 C730 330 730 380 770 380" fill="none" stroke="#2563eb" stroke-width="6" stroke-dasharray="10 9"/>
+    <g id="people"></g>
+    <text x="60" y="465" font-size="14" fill="#35516d" font-weight="bold">OKUL BİNASI</text>
+    <text x="1035" y="465" text-anchor="end" font-size="14" fill="#35516d" font-weight="bold">OKUL BAHÇESİ</text>
+   </svg>
+  </div>
 
-<g filter="url(#shadow)">
-  <rect x="55" y="125" width="585" height="285"
-  rx="7" fill="url(#wall)" stroke="#9a7652" stroke-width="5"/>
-
-  <path d="M35 130 L350 30 L665 130Z"
-  fill="#a94d48" stroke="#823c3b" stroke-width="5"/>
-
-  <rect x="85" y="160" width="525" height="34"
-  rx="4" fill="#fff3d8"/>
-
-  <text x="347" y="184" text-anchor="middle"
-  font-size="20" font-weight="900" fill="#735236">
-    HALİL BEKMEZCİ OKULU
-  </text>
-
-  <rect x="85" y="210" width="525" height="170"
-  fill="#f4dfbd" stroke="#d0ad7c" stroke-width="3"/>
-
-  <rect x="105" y="228" width="165" height="90"
-  rx="4" fill="#315d58" stroke="white" stroke-width="7"/>
-
-  <text x="188" y="280" text-anchor="middle"
-  font-size="19" fill="white" font-weight="700">DERSLİK</text>
-
-  <g fill="#9c7049" stroke="#704c34" stroke-width="3">
-    <path d="M300 260h85v14h-85z M307 274v22h6v-22 M372 274v22h6v-22"/>
-    <path d="M425 260h85v14h-85z M432 274v22h6v-22 M497 274v22h6v-22"/>
-    <path d="M300 326h85v14h-85z M307 340v22h6v-22 M372 340v22h6v-22"/>
-    <path d="M425 326h85v14h-85z M432 340v22h6v-22 M497 340v22h6v-22"/>
-  </g>
-
-  <g fill="#8fd0ed" stroke="white" stroke-width="7">
-    <rect x="110" y="335" width="60" height="55"/>
-    <rect x="190" y="335" width="60" height="55"/>
-  </g>
-
-  <rect x="548" y="285" width="57" height="125"
-  fill="#805b3e" stroke="white" stroke-width="5"/>
-</g>
-
-<ellipse cx="850" cy="365" rx="185" ry="85"
-fill="#b7e2c0" stroke="#218653" stroke-width="5"
-stroke-dasharray="12 8"/>
-
-<text x="850" y="275" text-anchor="middle"
-font-size="17" font-weight="900" fill="#176b43">
-TOPLANMA ALANI
-</text>
-
-<path d="M630 325 C680 325 685 380 730 380"
-fill="none" stroke="#2563eb" stroke-width="6"
-stroke-dasharray="10 9"/>
-
-<g id="people"></g>
-
-<text x="65" y="465" font-size="13"
-fill="#35516d" font-weight="700">SINIF</text>
-
-<text x="1000" y="465" text-anchor="end"
-font-size="13" fill="#35516d" font-weight="700">
-OKUL BAHÇESİ
-</text>
-
-</svg>
-</div>
-
-<div class="status">
-  <div>
+  <div class="status">
+   <div>
     <div class="kicker" id="kicker">BAŞLANGIÇ</div>
     <h2 id="headline">Ders devam ediyor.</h2>
-    <p class="detail" id="detail">
-      Öğrenciler sınıfta. Simülasyonu başlatmak için butona bas.
-    </p>
-  </div>
-
-  <div class="actions">
+    <p class="detail" id="detail">Öğrenciler sınıfta. Simülasyonu başlatmak için butona bas.</p>
+   </div>
+   <div class="actions">
     <button class="secondary" id="reset">Başa dön</button>
     <button class="primary" id="next">Simülasyonu başlat →</button>
+   </div>
   </div>
-</div>
+ </section>
 
-</section>
+ <section class="quiz" id="quiz">
+  <h2>🧠 Bilgini test et</h2>
+  <p>Simülasyonda öğrendiklerini kontrol et. Her soruda bir cevap seç.</p>
+  <div id="questions"></div>
+  <button class="primary" id="check">Cevapları kontrol et</button>
+  <div class="result" id="result"></div>
+ </section>
 
-<div class="info">
-<strong>Güvenlik notu:</strong>
-Bu çalışma eğitim amaçlı bir canlandırmadır.
-Deprem sırasında koşarak dışarı çıkmaya çalışma.
-Pencerelerden ve devrilebilecek eşyalardan uzaklaşarak
-çök-kapan-tutun uygula. Sarsıntı bittikten sonra
-öğretmenin yönlendirmesiyle ve güzergâh güvenliyse
-düzenli tahliye yapılır.
-</div>
-
+ <div class="info">
+  <strong>Güvenlik notu:</strong> Bu çalışma eğitim amaçlı bir canlandırmadır.
+  Deprem sırasında koşarak dışarı çıkmaya çalışma. Pencerelerden ve devrilebilecek
+  eşyalardan uzaklaşarak Çök-Kapan-Tutun uygula. Sarsıntı bittikten sonra
+  öğretmenin yönlendirmesiyle ve güzergâh güvenliyse düzenli tahliye yapılır.
+ </div>
 </main>
 
-<footer>
-HALİL BEKMEZCİ OKULU · 5. GRUP SUNUMU
-</footer>
+<footer>HALİL BEKMEZCİ OKULU · 5. GRUP SUNUMU</footer>
 
 <script>
-const data = [
-{
-tag:"BAŞLANGIÇ",
-title:"Ders devam ediyor.",
-desc:"Öğrenciler sınıfta. Birazdan deprem başlayacak.",
-mode:"class",
-btn:"Deprem anını göster →"
-},
-{
-tag:"DEPREM ANI",
-title:"Sarsıntı başladı: Çök – Kapan – Tutun",
-desc:"Pencerelerden ve devrilebilecek eşyalardan uzaklaş. Başını ve enseni koru. Sarsıntı sırasında dışarı koşma.",
-mode:"quake",
-btn:"Sarsıntı sonrasına geç →"
-},
-{
-tag:"SARSINTI SONRASI",
-title:"Sarsıntı durdu. Sakin ol.",
-desc:"Hemen merdivenlere koşma. Öğretmeninin yönlendirmesini bekle. Çıkış güzergâhının güvenli olması gerekir.",
-mode:"wait",
-btn:"Tahliye aşamasına geç →"
-},
-{
-tag:"KONTROLLÜ TAHLİYE",
-title:"Öğretmen eşliğinde düzenli çıkış",
-desc:"Güzergâh güvenliyse itişmeden ve koşmadan öğretmenin yönlendirdiği çıkış yolunu takip et.",
-mode:"evacuate",
-btn:"Toplanma alanını göster →"
-},
-{
-tag:"TOPLANMA ALANI",
-title:"Yoklama alınıyor; bina dışında kal.",
-desc:"Belirlenen toplanma alanında buluşulur. Öğretmen yoklama alır. Yetkililer izin vermeden binaya dönülmez.",
-mode:"done",
-btn:"Yeniden oynat ↻"
-}
+const data=[
+ {tag:"BAŞLANGIÇ",title:"Ders devam ediyor.",desc:"Öğrenciler sınıfta. Birazdan deprem başlayacak. Deprem öncesinde çevremizdeki güvenli alanları öğrenmeliyiz.",mode:"class",btn:"Deprem anını göster →"},
+ {tag:"DEPREM ANI",title:"Sarsıntı başladı!",desc:"Pencerelerden ve devrilebilecek eşyalardan uzaklaş. Çök-Kapan-Tutun hareketini uygula. Başını ve enseni koru. Sarsıntı sırasında dışarı koşma.",mode:"quake",btn:"Sarsıntı sonrasına geç →"},
+ {tag:"SARSINTI SONRASI",title:"Sarsıntı durdu. Sakin ol.",desc:"Hemen merdivenlere koşma. Öğretmeninin yönlendirmesini bekle. Çıkış güzergâhının güvenli olması gerekir.",mode:"wait",btn:"Tahliye aşamasına geç →"},
+ {tag:"KONTROLLÜ TAHLİYE",title:"Düzenli şekilde tahliye.",desc:"Güzergâh güvenliyse öğretmenin yönlendirdiği çıkış yolunu takip et. Koşma, itişme ve geri dönme.",mode:"evacuate",btn:"Toplanma alanını göster →"},
+ {tag:"TOPLANMA ALANI",title:"Yoklama zamanı!",desc:"Belirlenen toplanma alanında buluşulur. Öğretmen yoklama alır. Yetkililer izin vermeden binaya dönülmez.",mode:"done",btn:"Bilgi testini çöz →"}
 ];
 
-const svgNS = "http://www.w3.org/2000/svg";
-const people = document.getElementById("people");
-let step = 0;
+const svgNS="http://www.w3.org/2000/svg";
+const people=document.getElementById("people");
+let step=0;
 
-function person(x,y,i,pose="stand") {
-  const g = document.createElementNS(svgNS,"g");
-  g.setAttribute("class","person");
-  g.style.transform = `translate(${x}px,${y}px)`;
-
-  const colors = [
-    "#326bd4","#d65b61","#269b82",
-    "#8a67c8","#dc8a35","#438da3","#d7a32f"
-  ];
-
-  const head = document.createElementNS(svgNS,"circle");
-  head.setAttribute("cx",0);
-  head.setAttribute("cy",-24);
-  head.setAttribute("r",9);
-  head.setAttribute("fill","#e9b88f");
-  g.append(head);
-
-  const body = document.createElementNS(svgNS,"path");
-  body.setAttribute("d",
-    pose==="crouch"
-    ? "M-3 -14 Q-13 -5 -7 3 L10 3 Q15 -5 4 -14Z"
-    : "M-7 -14 Q0 -19 7 -14 L9 10 L-9 10Z"
-  );
-  body.setAttribute("fill",colors[i]);
-  g.append(body);
-
-  const legs = document.createElementNS(svgNS,"path");
-  legs.setAttribute("d",
-    pose==="crouch"
-    ? "M-5 3l-12 8m22-8l10 8"
-    : "M-5 10l-5 14m10-14l6 14"
-  );
-  legs.setAttribute("stroke","#29364a");
-  legs.setAttribute("stroke-width",5);
-  legs.setAttribute("stroke-linecap","round");
-  g.append(legs);
-
-  people.append(g);
-  return g;
+function person(x,y,i,pose="stand"){
+ const g=document.createElementNS(svgNS,"g");
+ g.setAttribute("class","person");
+ g.style.transform=`translate(${x}px,${y}px)`;
+ const colors=["#326bd4","#d65b61","#269b82","#8a67c8","#dc8a35","#438da3","#d7a32f"];
+ const head=document.createElementNS(svgNS,"circle");
+ head.setAttribute("cx",0);head.setAttribute("cy",-24);head.setAttribute("r",9);head.setAttribute("fill","#e9b88f");g.append(head);
+ const body=document.createElementNS(svgNS,"path");
+ body.setAttribute("d",pose==="crouch"?"M-3 -14 Q-13 -5 -7 3 L10 3 Q15 -5 4 -14Z":"M-7 -14 Q0 -19 7 -14 L9 10 L-9 10Z");
+ body.setAttribute("fill",colors[i]);g.append(body);
+ const legs=document.createElementNS(svgNS,"path");
+ legs.setAttribute("d",pose==="crouch"?"M-5 3l-12 8m22-8l10 8":"M-5 10l-5 14m10-14l6 14");
+ legs.setAttribute("stroke","#29364a");legs.setAttribute("stroke-width",5);legs.setAttribute("stroke-linecap","round");g.append(legs);
+ people.append(g);return g;
 }
 
-function render() {
-  const s = data[step];
+function render(){
+ const s=data[step];
+ document.getElementById("kicker").textContent=s.tag;
+ document.getElementById("headline").textContent=s.title;
+ document.getElementById("detail").textContent=s.desc;
+ document.getElementById("counter").textContent=`AŞAMA ${step+1} / 5`;
+ document.getElementById("next").textContent=s.btn;
+ document.querySelectorAll(".bar").forEach((e,i)=>e.classList.toggle("active",i<=step));
+ document.getElementById("stage").classList.toggle("quake",s.mode==="quake");
+ people.innerHTML="";
+ for(let i=0;i<7;i++){
+  let x=180+(i%4)*70,y=345+Math.floor(i/4)*55;
+  if(s.mode==="evacuate"){x=650+(i%3)*48;y=350+Math.floor(i/3)*35}
+  if(s.mode==="done"){x=820+(i%3)*42;y=350+Math.floor(i/3)*35}
+  const g=person(x,y,i,(s.mode==="quake"||s.mode==="wait")?"crouch":"stand");
+  if(s.mode==="evacuate"&&i<6)g.classList.add("walking");
+ }
+}
 
-  document.getElementById("kicker").textContent=s.tag;
-  document.getElementById("headline").textContent=s.title;
-  document.getElementById("detail").textContent=s.desc;
-  document.getElementById("counter").textContent=
-    `AŞAMA ${step+1} / 5`;
-  document.getElementById("next").textContent=s.btn;
+const quizData=[
+ {q:"Deprem sırasında ilk olarak ne yapmalıyız?",a:["Koşarak dışarı çıkmalıyız","Çök-Kapan-Tutun yapmalıyız","Asansöre binmeliyiz"],correct:1},
+ {q:"Deprem sırasında nerelerden uzak durmalıyız?",a:["Pencere ve devrilebilecek eşyalardan","Güvenli bir sıranın yanından","Başımızı korumaktan"],correct:0},
+ {q:"Sarsıntı devam ederken ne yapmamalıyız?",a:["Başımızı korumalıyız","Güvenli alanda kalmalıyız","Merdivenlere koşmalıyız"],correct:2},
+ {q:"Tahliye ne zaman yapılmalıdır?",a:["Sarsıntı sırasında","Sarsıntı bittikten sonra, yönlendirmeyle ve güzergâh güvenliyse","Herkes kendi istediğinde"],correct:1},
+ {q:"Toplanma alanında ne yapılır?",a:["Binaya geri girilir","Yoklama beklenir ve yetkililerin talimatları izlenir","Herkes evine gider"],correct:1}
+];
 
-  document.querySelectorAll(".step").forEach((e,i)=>{
-    e.classList.toggle("on",i<=step);
+function buildQuiz(){
+ const box=document.getElementById("questions");
+ box.innerHTML="";
+ quizData.forEach((q,i)=>{
+  const div=document.createElement("div");div.className="question";
+  const p=document.createElement("p");p.textContent=(i+1)+". "+q.q;div.append(p);
+  q.a.forEach((answer,j)=>{
+   const label=document.createElement("label");label.className="option";
+   const input=document.createElement("input");input.type="radio";input.name="q"+i;input.value=j;
+   label.append(input,document.createTextNode(answer));div.append(label);
   });
-
-  document.getElementById("stage").classList.toggle(
-    "quake",s.mode==="quake"
-  );
-
-  people.innerHTML="";
-
-  for(let i=0;i<7;i++) {
-    let x=180+(i%4)*70;
-    let y=345+Math.floor(i/4)*55;
-
-    if(s.mode==="evacuate") {
-      x=620+(i%3)*55;
-      y=350+Math.floor(i/3)*35;
-    }
-
-    if(s.mode==="done") {
-      x=795+(i%3)*48;
-      y=350+Math.floor(i/3)*36;
-    }
-
-    const g=person(
-      x,y,i,
-      (s.mode==="quake"||s.mode==="wait")
-      ?"crouch":"stand"
-    );
-
-    if(s.mode==="evacuate" && i<6) {
-      g.classList.add("walking");
-    }
-  }
+  box.append(div);
+ });
 }
 
 document.getElementById("next").onclick=()=>{
-  step=step===4?0:step+1;
-  render();
+ if(step<4){step++;render()}
+ else{
+  document.getElementById("quiz").style.display="block";
+  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+  document.getElementById("next").textContent="Simülasyonu yeniden başlat ↻";
+  document.getElementById("next").onclick=()=>location.reload();
+ }
 };
-
-document.getElementById("reset").onclick=()=>{
-  step=0;
-  render();
+document.getElementById("reset").onclick=()=>{step=0;document.getElementById("quiz").style.display="none";render()};
+document.getElementById("check").onclick=()=>{
+ let score=0;
+ quizData.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  if(chosen&&Number(chosen.value)===q.correct)score++;
+ });
+ document.getElementById("result").textContent=`${quizData.length} sorudan ${score} doğru yaptın! ${score===5?"Harika!": "Yanlışlarını tekrar gözden geçir."}`;
 };
-
-render();
+buildQuiz();render();
 </script>
-
 </body>
 </html>
+
 
